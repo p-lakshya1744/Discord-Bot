@@ -1,4 +1,8 @@
 import { REST, Routes } from 'discord.js';
+import 'dotenv/config';
+
+const TOKEN = process.env.TOKEN;
+const CLIENT_ID = process.env.CLIENT_ID;
 
 const commands = [
   {
@@ -7,14 +11,14 @@ const commands = [
   },
 ];
 
-const rest = new REST({ version: '10' }).setToken('MTQ3NDU3NzQ3MDg0NDgzNDAzNw.G40OuP.ERQrF4AIOxBRXGbQcFDJBtaF_mSH-BAnS8zOHQ');
+const rest = new REST({ version: '10' }).setToken(TOKEN);
 
 try {
   console.log('Started refreshing application (/) commands.');
 
-  await rest.put(Routes.applicationCommands('1474577470844834037'), { body: commands });
+  await rest.put(Routes.applicationCommands(CLIENT_ID), { body: commands });
 
   console.log('Successfully reloaded application (/) commands.');
 } catch (error) {
   console.error(error);
-}
+};

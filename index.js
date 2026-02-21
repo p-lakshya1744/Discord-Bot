@@ -1,4 +1,6 @@
 import { Client, Events, GatewayIntentBits } from 'discord.js';
+import 'dotenv/config'
+const TOKEN = process.env.TOKEN;
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] });
 
@@ -17,4 +19,4 @@ client.on('interactionCreate', (interaction) => {
     console.log(interaction);
 });
 
-client.login('MTQ3NDU3NzQ3MDg0NDgzNDAzNw.G40OuP.ERQrF4AIOxBRXGbQcFDJBtaF_mSH-BAnS8zOHQ');
+client.login(TOKEN);
