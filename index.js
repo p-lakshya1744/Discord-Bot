@@ -1,5 +1,6 @@
 import { Client, Events, GatewayIntentBits } from 'discord.js';
 import 'dotenv/config'
+
 const TOKEN = process.env.TOKEN;
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] });
@@ -11,12 +12,12 @@ client.on('messageCreate', (message) => {
         message.reply('Short URL generated for' + url);
     }
     message.reply('Hii! from Bot');
-    console.log(message);
+    // console.log(message);
 });
 
 client.on('interactionCreate', (interaction) => {
     interaction.reply('pong!!!');
-    console.log(interaction);
+    // console.log(interaction);
 });
 
 client.login(TOKEN);
